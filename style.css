@@ -21,6 +21,18 @@ body {
 #nav-toggle:checked ~ label .nav-icon-open { display: none; }
 #nav-toggle:checked ~ label .nav-icon-close { display: inline; }
 
+.mobile-nav {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.98);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+#nav-toggle:checked ~ .mobile-nav {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
 /* ===== Buttons ===== */
 .button-dark {
   display: inline-flex;
