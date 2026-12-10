@@ -3,77 +3,377 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Tech Independent IT</title>
+<title>Tech Independent IT — Make space for fewer outages</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css" />
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body id="home" class="overflow-x-hidden bg-[#fafbf7] text-[#183238] font-sans">
 
-  <header class="bg-slate-900 text-white">
-    <nav class="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
-      <span class="text-xl font-bold">Tech Independent IT</span>
-      <ul class="hidden md:flex gap-8 text-sm font-medium">
-        <li><a href="#services" class="hover:text-cyan-400">Services</a></li>
-        <li><a href="#about" class="hover:text-cyan-400">About</a></li>
-        <li><a href="#contact" class="hover:text-cyan-400">Contact</a></li>
-      </ul>
+  <!-- ===== Announcement bar ===== -->
+  <div class="relative z-20 bg-[#173a36] px-4 py-2.5 text-center text-[11px] font-medium tracking-[0.035em] text-white sm:text-xs">
+    <span class="mr-2 inline-block size-1.5 animate-pulse rounded-full bg-[#c9f36c] align-middle"></span>
+    Fewer outages make room for better things.
+    <a href="#approach" class="ml-2 hidden font-semibold text-[#c9f36c] underline decoration-[#c9f36c]/40 underline-offset-4 sm:inline">See how we work &#8599;</a>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="relative z-20 mx-auto flex max-w-[1320px] items-center justify-between px-5 py-5 sm:px-8 lg:px-12">
+    <a href="#home" aria-label="Tech Independent IT home" class="group inline-flex items-center gap-2.5 text-[#132c31]">
+      <span class="relative grid size-10 place-items-center rounded-[14px] bg-[#c9f36c] text-[#173a36] shadow-[0_5px_18px_rgba(63,93,40,0.13)] transition-transform duration-300 group-hover:-rotate-6">
+        <span class="text-sm font-extrabold">TI</span>
+        <span class="absolute -right-0.5 -top-0.5 size-2 rounded-full border-2 border-[#c9f36c] bg-[#315e53]"></span>
+      </span>
+      <span class="text-[19px] font-extrabold tracking-[-0.07em]">Tech<span class="text-[#6d9184]">.</span>independent</span>
+    </a>
+
+    <input type="checkbox" id="nav-toggle" class="peer hidden" />
+
+    <nav aria-label="Main navigation" class="hidden items-center gap-9 md:flex">
+      <a class="nav-link" href="#services">What we do</a>
+      <a class="nav-link" href="#approach">Our approach</a>
+      <a class="nav-link" href="#stories">Kind words</a>
+    </nav>
+    <a href="#contact" class="button-dark hidden md:inline-flex">Let's talk &#8599;</a>
+
+    <label for="nav-toggle" class="grid size-11 cursor-pointer place-items-center rounded-full border border-[#183238]/10 bg-white/70 text-[#173a36] md:hidden">
+      <span class="nav-icon-open text-xl leading-none">&#9776;</span>
+      <span class="nav-icon-close hidden text-xl leading-none">&times;</span>
+    </label>
+
+    <nav aria-label="Mobile navigation" class="mobile-nav absolute left-4 right-4 top-[calc(100%-4px)] hidden rounded-2xl border border-[#183238]/10 bg-[#fafbf7] p-3 shadow-xl peer-checked:block md:hidden">
+      <a href="#services" class="block rounded-xl px-4 py-3 text-sm font-semibold text-[#183238] hover:bg-[#edf1e8]">What we do <span class="float-right">&rsaquo;</span></a>
+      <a href="#approach" class="block rounded-xl px-4 py-3 text-sm font-semibold text-[#183238] hover:bg-[#edf1e8]">Our approach <span class="float-right">&rsaquo;</span></a>
+      <a href="#stories" class="block rounded-xl px-4 py-3 text-sm font-semibold text-[#183238] hover:bg-[#edf1e8]">Kind words <span class="float-right">&rsaquo;</span></a>
+      <a href="#contact" class="block rounded-xl px-4 py-3 text-sm font-semibold text-[#183238] hover:bg-[#edf1e8]">Let's talk <span class="float-right">&rsaquo;</span></a>
     </nav>
   </header>
 
-  <section class="bg-slate-900 text-white text-center px-6 py-20">
-    <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Reliable IT Services for Your Business</h1>
-    <p class="max-w-2xl mx-auto text-slate-300 mb-8">Web development, support, cloud, and security — handled by one trusted team.</p>
-    <a href="#contact" class="inline-block bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold px-6 py-3 rounded-md">Get a Quote</a>
-  </section>
+  <!-- ===== Hero ===== -->
+  <section class="hero-surface relative isolate" aria-labelledby="hero-title">
+    <div class="hero-grid absolute inset-0 -z-10 opacity-45"></div>
+    <div class="pointer-events-none absolute -right-40 top-10 -z-10 size-[520px] rounded-full bg-[#dff0d5]/70 blur-3xl"></div>
 
-  <section id="services" class="max-w-6xl mx-auto px-6 py-20">
-    <h2 class="text-3xl font-bold text-center mb-4">Our Services</h2>
-    <p class="text-center text-slate-500 mb-12">What we handle, end to end.</p>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-      <div class="service-card bg-white rounded-xl shadow p-6">
-        <div class="service-icon mb-4">💻</div>
-        <h3 class="text-lg font-semibold mb-2">Web Development</h3>
-        <p class="text-sm text-slate-500">Custom websites and web apps built fast, built right.</p>
+    <div class="mx-auto grid max-w-[1320px] items-center gap-8 px-5 pb-16 pt-8 sm:px-8 sm:pb-24 sm:pt-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:px-12 lg:pb-28 lg:pt-12">
+      <div class="relative z-10 max-w-[650px]">
+        <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-[#d7e3d5] bg-white/70 px-3.5 py-2 text-[11px] font-semibold text-[#4f6c64] shadow-sm backdrop-blur-sm sm:text-xs">
+          <span class="text-[#7ca453]">&#10022;</span> A more human way to run your IT
+        </div>
+        <h1 id="hero-title" class="max-w-[720px] text-[clamp(3.45rem,8.3vw,7.2rem)] font-semibold leading-[0.9] tracking-[-0.085em] text-[#17383a]">
+          Make space
+          <br />
+          for <span class="accent-italic">reliable</span>
+          <br />
+          IT<span class="text-[#a5c86f]">.</span>
+        </h1>
+        <p class="mt-7 max-w-[470px] text-[15px] leading-7 text-[#5b706c] sm:mt-8 sm:text-[17px] sm:leading-8">
+          The right support can change how your whole business runs. Tech Independent IT helps teams find clarity, uptime, and a way forward — no bloat, no lock-in.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
+          <a href="#contact" class="button-dark px-6 py-4 text-sm">Get a quote &#8599;</a>
+          <a href="#services" class="group inline-flex items-center gap-2 px-3 py-3 text-sm font-semibold text-[#34534f] transition-colors hover:text-[#173a36]">
+            Explore what we do <span class="transition-transform group-hover:translate-y-1">&darr;</span>
+          </a>
+        </div>
+        <div class="mt-11 flex items-center gap-3 border-t border-[#d7e1d6] pt-5 text-xs font-medium text-[#6c817b] sm:mt-14 sm:pt-6">
+          <div class="flex -space-x-2" aria-hidden="true">
+            <span class="grid size-8 place-items-center rounded-full border-2 border-[#fafbf7] bg-[#d8b7a1] text-[9px] font-bold text-white">T</span>
+            <span class="grid size-8 place-items-center rounded-full border-2 border-[#fafbf7] bg-[#9db9aa] text-[9px] font-bold text-white">I</span>
+            <span class="grid size-8 place-items-center rounded-full border-2 border-[#fafbf7] bg-[#d2bd74] text-[9px] font-bold text-white">8</span>
+          </div>
+          <span>120+ projects shipped &middot; 8 years in business</span>
+        </div>
       </div>
 
-      <div class="service-card bg-white rounded-xl shadow p-6">
-        <div class="service-icon mb-4">🛠️</div>
-        <h3 class="text-lg font-semibold mb-2">IT Support</h3>
-        <p class="text-sm text-slate-500">Remote and on-site support to keep systems running.</p>
-      </div>
+      <div class="relative mx-auto mt-6 w-full max-w-[570px] sm:mt-8 lg:mt-0 lg:min-h-[610px]">
+        <div class="hero-art relative mx-auto aspect-[0.95] w-full max-w-[540px] overflow-hidden rounded-[36px] bg-[#d9e7d8] sm:rounded-[46px]">
+          <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(255,255,255,0.76),transparent_53%),linear-gradient(145deg,#dfead9_0%,#c8ded0_57%,#a9c5b4_100%)]"></div>
+          <div class="absolute -left-14 top-16 size-56 rounded-full border border-white/40"></div>
+          <div class="absolute -left-2 top-28 size-44 rounded-full border border-white/50"></div>
+          <div class="absolute -right-12 bottom-6 size-56 rounded-full border border-white/50"></div>
 
-      <div class="service-card bg-white rounded-xl shadow p-6">
-        <div class="service-icon mb-4">☁️</div>
-        <h3 class="text-lg font-semibold mb-2">Cloud Solutions</h3>
-        <p class="text-sm text-slate-500">Migration, hosting, and management on the cloud.</p>
-      </div>
+          <div class="absolute bottom-[-62px] left-1/2 h-[72%] w-[65%] -translate-x-1/2 rounded-t-[48%] bg-[#315c52] shadow-[inset_0_16px_40px_rgba(255,255,255,0.12)]"></div>
 
-      <div class="service-card bg-white rounded-xl shadow p-6">
-        <div class="service-icon mb-4">🔒</div>
-        <h3 class="text-lg font-semibold mb-2">Security</h3>
-        <p class="text-sm text-slate-500">Audits, monitoring, and hardening for your systems.</p>
-      </div>
+          <div class="absolute bottom-[22%] left-1/2 z-10 grid -translate-x-1/2 size-[150px] place-items-center rounded-[32px] border-[7px] border-[#dce9d8] bg-[#24483e] text-[#c9f36c] shadow-lg sm:size-[170px]">
+            <span class="text-5xl">&#128187;</span>
+          </div>
 
+          <div class="absolute left-[10%] top-[12%] z-20 rounded-full border border-white/60 bg-white/65 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#527267] shadow-sm backdrop-blur-md">
+            Monitoring 24/7
+          </div>
+          <div class="absolute right-[9%] top-[29%] z-20 grid size-12 place-items-center rounded-[17px] bg-[#c9f36c] text-[#315e53] shadow-lg shadow-[#47634d]/15">
+            <span>&#9729;</span>
+          </div>
+          <div class="absolute bottom-[8%] left-[8%] z-20 flex items-center gap-2 rounded-full border border-white/80 bg-white/85 px-3.5 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#3f5b52] shadow-md backdrop-blur-md sm:left-[12%] sm:px-4">
+            <span class="grid size-6 place-items-center rounded-full bg-[#e8f0e4]">&#128274;</span> Secured by default
+          </div>
+          <div class="absolute bottom-[9%] right-[8%] z-20 flex size-10 items-center justify-center rounded-full border border-white/70 bg-white/60 text-[#547268] backdrop-blur-sm sm:right-[13%]">
+            &#9881;
+          </div>
+        </div>
+
+        <div class="float-card absolute -left-1 top-[19%] z-20 hidden max-w-[180px] rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_15px_55px_rgba(35,68,57,0.13)] backdrop-blur-sm sm:block lg:-left-8">
+          <span class="mb-3 grid size-8 place-items-center rounded-xl bg-[#eef4e7] text-[#64894f]">&#129517;</span>
+          <p class="text-xs font-bold text-[#264840]">A clearer roadmap</p>
+          <p class="mt-1 text-[10px] leading-4 text-[#83928a]">Start with what matters to your business.</p>
+        </div>
+        <div class="float-card absolute -right-1 bottom-[18%] z-20 hidden max-w-[200px] rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_15px_55px_rgba(35,68,57,0.13)] backdrop-blur-sm sm:block lg:-right-4">
+          <div class="mb-3 flex items-center gap-2">
+            <span class="grid size-8 place-items-center rounded-xl bg-[#f1f2d9] text-[#8c9252]">&#10003;</span>
+            <span class="text-[10px] font-bold uppercase tracking-[0.11em] text-[#738980]">A good next step</span>
+          </div>
+          <p class="text-xs font-semibold leading-5 text-[#264840]">"We finally know what's running where."</p>
+        </div>
+        <div class="absolute right-[8%] top-[7%] -z-10 size-24 rounded-full bg-[#c9f36c]/50 blur-2xl"></div>
+      </div>
+    </div>
+
+    <div class="mx-auto flex max-w-[1320px] items-center justify-between px-5 pb-5 text-[10px] font-semibold uppercase tracking-[0.19em] text-[#82958d] sm:px-8 lg:px-12">
+      <span>Monitor &middot; Fix &middot; Move forward</span>
+      <span class="hidden sm:inline">Scroll to explore &darr;</span>
     </div>
   </section>
 
-  <section id="about" class="bg-white px-6 py-20">
-    <div class="max-w-4xl mx-auto text-center">
-      <h2 class="text-3xl font-bold mb-4">About Us</h2>
-      <p class="text-slate-500">Independent IT team focused on small-business-friendly solutions, no bloat, no lock-in.</p>
+  <!-- ===== Services ===== -->
+  <section id="services" class="scroll-mt-8 bg-[#173a36] px-5 py-20 text-white sm:px-8 sm:py-28 lg:px-12">
+    <div class="mx-auto max-w-[1232px]">
+      <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+        <div class="max-w-[620px]">
+          <div class="eyebrow eyebrow-light">What we do</div>
+          <h2 class="text-[clamp(2.6rem,5.2vw,5rem)] font-semibold leading-[0.96] tracking-[-0.075em]">
+            Good things happen
+            <br class="hidden sm:block" />
+            when IT <span class="text-[#c9f36c]">works.</span>
+          </h2>
+        </div>
+        <p class="max-w-[360px] text-sm leading-7 text-[#c1d0c9] sm:text-base">
+          A little peace of mind can make a big difference. Find the kind of support that meets your business where it is.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-3 md:mt-16 md:grid-cols-2 lg:grid-cols-4">
+
+        <article class="service-card group relative flex min-h-[300px] flex-col rounded-[25px] border border-white/10 bg-[#204740] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#c9f36c]/40 hover:bg-[#234d45] sm:min-h-[335px] sm:p-8">
+          <div class="flex items-start justify-between">
+            <span class="grid size-12 place-items-center rounded-2xl bg-[#c9f36c] text-[#24483e] transition-transform duration-300 group-hover:rotate-[-7deg] text-xl">&#128187;</span>
+            <span class="font-mono text-xs text-white/40">01</span>
+          </div>
+          <div class="mt-auto pt-12">
+            <span class="text-[9px] font-bold tracking-[0.18em] text-[#bed28c]">BUILT FOR GROWTH</span>
+            <h3 class="mt-2 text-xl font-semibold tracking-[-0.04em] text-white sm:text-[23px]">Web Development</h3>
+            <p class="mt-3 max-w-[320px] text-[13px] leading-6 text-[#c0d0c8]">Custom websites and web apps, built fast and built right.</p>
+            <a href="#contact" aria-label="Learn more about Web Development" class="absolute bottom-7 right-7 grid size-9 place-items-center rounded-full border border-white/15 text-white transition-colors group-hover:border-[#c9f36c] group-hover:bg-[#c9f36c] group-hover:text-[#173a36] sm:bottom-8 sm:right-8">&#8599;</a>
+          </div>
+        </article>
+
+        <article class="service-card group relative flex min-h-[300px] flex-col rounded-[25px] border border-white/10 bg-[#204740] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#c9f36c]/40 hover:bg-[#234d45] sm:min-h-[335px] sm:p-8">
+          <div class="flex items-start justify-between">
+            <span class="grid size-12 place-items-center rounded-2xl bg-[#c9f36c] text-[#24483e] transition-transform duration-300 group-hover:rotate-[-7deg] text-xl">&#128295;</span>
+            <span class="font-mono text-xs text-white/40">02</span>
+          </div>
+          <div class="mt-auto pt-12">
+            <span class="text-[9px] font-bold tracking-[0.18em] text-[#bed28c]">ALWAYS ON CALL</span>
+            <h3 class="mt-2 text-xl font-semibold tracking-[-0.04em] text-white sm:text-[23px]">IT Support</h3>
+            <p class="mt-3 max-w-[320px] text-[13px] leading-6 text-[#c0d0c8]">Remote and on-site support to keep every system running.</p>
+            <a href="#contact" aria-label="Learn more about IT Support" class="absolute bottom-7 right-7 grid size-9 place-items-center rounded-full border border-white/15 text-white transition-colors group-hover:border-[#c9f36c] group-hover:bg-[#c9f36c] group-hover:text-[#173a36] sm:bottom-8 sm:right-8">&#8599;</a>
+          </div>
+        </article>
+
+        <article class="service-card group relative flex min-h-[300px] flex-col rounded-[25px] border border-white/10 bg-[#204740] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#c9f36c]/40 hover:bg-[#234d45] sm:min-h-[335px] sm:p-8">
+          <div class="flex items-start justify-between">
+            <span class="grid size-12 place-items-center rounded-2xl bg-[#c9f36c] text-[#24483e] transition-transform duration-300 group-hover:rotate-[-7deg] text-xl">&#9729;</span>
+            <span class="font-mono text-xs text-white/40">03</span>
+          </div>
+          <div class="mt-auto pt-12">
+            <span class="text-[9px] font-bold tracking-[0.18em] text-[#bed28c]">SCALE ON DEMAND</span>
+            <h3 class="mt-2 text-xl font-semibold tracking-[-0.04em] text-white sm:text-[23px]">Cloud Solutions</h3>
+            <p class="mt-3 max-w-[320px] text-[13px] leading-6 text-[#c0d0c8]">Migration, hosting and management across the cloud.</p>
+            <a href="#contact" aria-label="Learn more about Cloud Solutions" class="absolute bottom-7 right-7 grid size-9 place-items-center rounded-full border border-white/15 text-white transition-colors group-hover:border-[#c9f36c] group-hover:bg-[#c9f36c] group-hover:text-[#173a36] sm:bottom-8 sm:right-8">&#8599;</a>
+          </div>
+        </article>
+
+        <article class="service-card group relative flex min-h-[300px] flex-col rounded-[25px] border border-white/10 bg-[#204740] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#c9f36c]/40 hover:bg-[#234d45] sm:min-h-[335px] sm:p-8">
+          <div class="flex items-start justify-between">
+            <span class="grid size-12 place-items-center rounded-2xl bg-[#c9f36c] text-[#24483e] transition-transform duration-300 group-hover:rotate-[-7deg] text-xl">&#128274;</span>
+            <span class="font-mono text-xs text-white/40">04</span>
+          </div>
+          <div class="mt-auto pt-12">
+            <span class="text-[9px] font-bold tracking-[0.18em] text-[#bed28c]">SLEEP EASY</span>
+            <h3 class="mt-2 text-xl font-semibold tracking-[-0.04em] text-white sm:text-[23px]">Security</h3>
+            <p class="mt-3 max-w-[320px] text-[13px] leading-6 text-[#c0d0c8]">Audits, monitoring and hardening for your systems.</p>
+            <a href="#contact" aria-label="Learn more about Security" class="absolute bottom-7 right-7 grid size-9 place-items-center rounded-full border border-white/15 text-white transition-colors group-hover:border-[#c9f36c] group-hover:bg-[#c9f36c] group-hover:text-[#173a36] sm:bottom-8 sm:right-8">&#8599;</a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.035] px-5 py-4 text-xs text-[#c0d0c8] sm:px-7">
+        <span>Not sure what you need? That's a good place to start.</span>
+        <a href="#contact" class="inline-flex items-center gap-2 font-semibold text-[#c9f36c] hover:gap-3">Find your starting point &rarr;</a>
+      </div>
     </div>
   </section>
 
-  <section id="contact" class="px-6 py-20 bg-slate-900 text-white text-center">
-    <h2 class="text-3xl font-bold mb-4">Get In Touch</h2>
-    <p class="text-slate-300 mb-6">Tell us what you need — we'll handle the rest.</p>
-    <a href="mailto:hello@techindepententit.com" class="inline-block bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold px-6 py-3 rounded-md">hello@techindepententit.com</a>
+  <!-- ===== Approach ===== -->
+  <section id="approach" class="scroll-mt-8 px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+    <div class="mx-auto grid max-w-[1232px] gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20">
+      <div>
+        <div class="eyebrow">A different kind of IT partner</div>
+        <h2 class="max-w-[550px] text-[clamp(2.6rem,5.1vw,4.8rem)] font-semibold leading-[0.97] tracking-[-0.075em] text-[#173a36]">
+          Less ticket queues <span class="text-[#94b76b]">at.</span>
+          <br />
+          More real fixes <span class="accent-italic">with.</span>
+        </h2>
+        <p class="mt-6 max-w-[460px] text-[15px] leading-7 text-[#637873]">
+          No scripts. No one-size-fits-all answers. Just a dependable, considered team to handle what's on your plate and what might break next.
+        </p>
+        <a href="#contact" class="button-outline mt-8">Get to know us &#8599;</a>
+      </div>
+
+      <div class="relative overflow-hidden rounded-[30px] bg-[#edf1e8] p-6 sm:p-10 lg:p-12">
+        <div class="absolute -right-10 -top-12 size-52 rounded-full border border-[#d9e4d4]"></div>
+        <div class="absolute -right-2 -top-4 size-36 rounded-full border border-[#d9e4d4]"></div>
+        <div class="relative">
+          <div class="mb-8 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#779083]">The Tech Independent difference</span>
+              <p class="mt-2 text-lg font-semibold tracking-[-0.04em] text-[#1c413a]">A little more human.</p>
+            </div>
+            <span class="grid size-12 place-items-center rounded-full bg-[#d8e6ce] text-[#537261] text-xl">&#129309;</span>
+          </div>
+          <ul class="divide-y divide-[#d7e0d2]">
+            <li class="flex items-center gap-4 py-5">
+              <span class="font-mono text-[11px] text-[#8da596]">01</span>
+              <span class="text-sm font-semibold text-[#35544a] sm:text-[15px]">A real engineer on the call</span>
+              <span class="ml-auto text-[#799b5d]">&#10003;</span>
+            </li>
+            <li class="flex items-center gap-4 py-5">
+              <span class="font-mono text-[11px] text-[#8da596]">02</span>
+              <span class="text-sm font-semibold text-[#35544a] sm:text-[15px]">Clear next steps, not more noise</span>
+              <span class="ml-auto text-[#799b5d]">&#10003;</span>
+            </li>
+            <li class="flex items-center gap-4 py-5">
+              <span class="font-mono text-[11px] text-[#8da596]">03</span>
+              <span class="text-sm font-semibold text-[#35544a] sm:text-[15px]">No vendor lock-in, ever</span>
+              <span class="ml-auto text-[#799b5d]">&#10003;</span>
+            </li>
+          </ul>
+          <div class="mt-8 flex items-center gap-3 rounded-2xl bg-white/75 p-4">
+            <span class="grid size-10 place-items-center rounded-xl bg-[#c9f36c] text-[#315e53]">&#10022;</span>
+            <p class="text-xs leading-5 text-[#637873]">Thoughtful audits. A little breathing room. <strong class="font-semibold text-[#284840]">Your next step.</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <footer class="bg-slate-950 text-slate-400 text-center text-sm py-6">
-    &copy; 2026 Tech Independent IT. All rights reserved.
+  <!-- ===== Process ===== -->
+  <section class="relative bg-[#f0f3ec] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+    <div class="mx-auto grid max-w-[1232px] items-center gap-12 lg:grid-cols-[0.83fr_1.17fr] lg:gap-24">
+      <div>
+        <div class="eyebrow">How it works</div>
+        <h2 class="max-w-[480px] text-[clamp(2.6rem,5.1vw,4.6rem)] font-semibold leading-[0.97] tracking-[-0.075em] text-[#173a36]">
+          One call can fix <span class="accent-italic text-[#83a560]">everything.</span>
+        </h2>
+        <p class="mt-6 max-w-[400px] text-sm leading-7 text-[#637873]">We keep things simple, personal, and focused on what would actually move your business forward.</p>
+      </div>
+
+      <div class="grid gap-3 sm:grid-cols-3">
+        <article class="relative rounded-[22px] border border-[#dfe5db] bg-[#fafbf7] p-5 sm:p-6">
+          <span aria-hidden="true" class="absolute -right-4 top-8 z-10 hidden size-8 place-items-center rounded-full border border-[#dfe5db] bg-[#fafbf7] text-[#83a560] sm:grid">&rarr;</span>
+          <span class="font-mono text-[11px] text-[#91a69a]">01</span>
+          <div class="my-7 grid size-11 place-items-center rounded-[15px] bg-[#e9f0e3] text-[#5d7e68]">&#128222;</div>
+          <h3 class="text-[15px] font-bold tracking-[-0.03em] text-[#28483e]">You reach out</h3>
+          <p class="mt-2 text-xs leading-5 text-[#75877e]">Tell us what's broken. Big, small, or not quite clear yet.</p>
+        </article>
+        <article class="relative rounded-[22px] border border-[#dfe5db] bg-[#fafbf7] p-5 sm:p-6">
+          <span aria-hidden="true" class="absolute -right-4 top-8 z-10 hidden size-8 place-items-center rounded-full border border-[#dfe5db] bg-[#fafbf7] text-[#83a560] sm:grid">&rarr;</span>
+          <span class="font-mono text-[11px] text-[#91a69a]">02</span>
+          <div class="my-7 grid size-11 place-items-center rounded-[15px] bg-[#e9f0e3] text-[#5d7e68]">&#128269;</div>
+          <h3 class="text-[15px] font-bold tracking-[-0.03em] text-[#28483e]">We diagnose</h3>
+          <p class="mt-2 text-xs leading-5 text-[#75877e]">We'll make time to understand what matters and what you need.</p>
+        </article>
+        <article class="relative rounded-[22px] border border-[#dfe5db] bg-[#fafbf7] p-5 sm:p-6">
+          <span class="font-mono text-[11px] text-[#91a69a]">03</span>
+          <div class="my-7 grid size-11 place-items-center rounded-[15px] bg-[#e9f0e3] text-[#5d7e68]">&#9989;</div>
+          <h3 class="text-[15px] font-bold tracking-[-0.03em] text-[#28483e]">You move forward</h3>
+          <p class="mt-2 text-xs leading-5 text-[#75877e]">Leave with a fixed system and a plan that feels right.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Stories / quote ===== -->
+  <section id="stories" class="scroll-mt-8 px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+    <div class="mx-auto max-w-[1232px]">
+      <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div>
+          <div class="eyebrow">A note from the other side</div>
+          <h2 class="text-[clamp(2.5rem,5vw,4.4rem)] font-semibold leading-[0.98] tracking-[-0.075em] text-[#173a36]">A little peace of mind.</h2>
+        </div>
+        <span class="inline-flex w-fit items-center gap-2 rounded-full border border-[#e1e7df] px-3 py-2 text-[9px] font-bold uppercase tracking-[0.15em] text-[#72877c]">
+          <span class="size-1.5 rounded-full bg-[#b7ce8a]"></span> Client story
+        </span>
+      </div>
+
+      <div class="quote-panel relative mt-9 overflow-hidden rounded-[28px] bg-[#e9efe4] px-6 py-10 sm:px-10 sm:py-14 lg:px-16 lg:py-16">
+        <div class="absolute -right-10 -top-20 select-none font-serif text-[270px] leading-none text-[#dce7d5]">&#8220;</div>
+        <div class="relative max-w-[900px]">
+          <div class="mb-8 flex gap-1 text-[#9dbd69]" aria-label="Five out of five stars">
+            <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+          </div>
+          <blockquote class="text-[clamp(1.5rem,3.45vw,3rem)] font-medium leading-[1.2] tracking-[-0.055em] text-[#28483e]">
+            "We went from weekly fire drills to barely thinking about IT at all."
+          </blockquote>
+          <div class="mt-9 flex items-center gap-3 border-t border-[#d4dfd0] pt-6">
+            <span class="grid size-10 place-items-center rounded-full bg-[#c8d9c4] text-sm font-semibold text-[#52705e]">M</span>
+            <div>
+              <p class="text-xs font-bold text-[#37584d]">Maria K.</p>
+              <p class="mt-0.5 text-[10px] text-[#87988d]">Operations Lead, Retail Co.</p>
+            </div>
+            <span class="ml-auto hidden text-[10px] font-mono tracking-[0.15em] text-[#91a397] sm:block">TECH INDEPENDENT &middot; 001</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section id="contact" class="scroll-mt-8 px-5 pb-12 sm:px-8 sm:pb-16 lg:px-12">
+    <div class="cta-panel relative mx-auto max-w-[1232px] overflow-hidden rounded-[30px] bg-[#c9f36c] px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-[76px]">
+      <div class="absolute -right-16 -top-28 size-80 rounded-full border border-[#6c9146]/15"></div>
+      <div class="absolute -right-2 -top-14 size-56 rounded-full border border-[#6c9146]/15"></div>
+      <div class="relative flex flex-col justify-between gap-9 md:flex-row md:items-end">
+        <div class="max-w-[700px]">
+          <span class="mb-5 inline-flex items-center gap-2 rounded-full border border-[#315e53]/15 bg-white/25 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#3c6452]">
+            <span class="size-1.5 rounded-full bg-[#315e53]"></span> Your next fix starts here
+          </span>
+          <h2 class="text-[clamp(2.8rem,6vw,5.5rem)] font-semibold leading-[0.92] tracking-[-0.08em] text-[#173a36]">Something broken?</h2>
+          <p class="mt-5 max-w-[480px] text-sm leading-6 text-[#486b55] sm:text-base">Let's make room for IT that actually gets out of your way.</p>
+        </div>
+        <a href="mailto:hello@techindepententit.com" class="group inline-flex min-h-14 shrink-0 items-center justify-center gap-3 rounded-full bg-[#173a36] px-6 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(23,58,54,0.16)] transition-all hover:-translate-y-0.5 hover:bg-[#244a41]">
+          Start a conversation <span class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">&#8599;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="mx-auto flex max-w-[1320px] flex-col gap-6 px-5 pb-8 pt-2 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
+    <a href="#home" class="inline-flex items-center gap-2.5 text-[#132c31]">
+      <span class="relative grid size-10 place-items-center rounded-[14px] bg-[#c9f36c] text-[#173a36]">
+        <span class="text-sm font-extrabold">TI</span>
+      </span>
+      <span class="text-[19px] font-extrabold tracking-[-0.07em]">Tech<span class="text-[#6d9184]">.</span>independent</span>
+    </a>
+    <p class="text-xs text-[#87978f]">A little more human. A little more possible.</p>
+    <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-[#6c8177]">
+      <a class="hover:text-[#173a36]" href="#services">Services</a>
+      <a class="hover:text-[#173a36]" href="#approach">Approach</a>
+      <a class="hover:text-[#173a36]" href="#contact">Contact</a>
+    </nav>
   </footer>
 
 </body>
